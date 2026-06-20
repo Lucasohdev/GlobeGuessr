@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with game progress, stats, and unlocked badges",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID matching Auth UID" },
+        "displayName": { "type": "string", "description": "User's public name" },
+        "avatarUrl": { "type": "string", "description": "User's beautiful avatar image URL" },
+        "level": { "type": "integer", "description": "User's current level" },
+        "xp": { "type": "integer", "description": "Total experience points earned" },
+        "streak": { "type": "integer", "description": "Current daily play streak" },
+        "lastPlayedDate": { "type": "string", "description": "Last played date in YYYY-MM-DD" },
+        "badges": {
+          "type": "array",
+          "description": "List of beautiful high score/challenge badges unlocked"
+        },
+        "quizHighScore": { "type": "integer", "description": "High score achieved in the geo-culture Quiz Mode" },
+        "coins": { "type": "integer", "description": "Coins collected for gamification shop/rewards" },
+        "gamesPlayed": { "type": "integer", "description": "Number of guessing games started" },
+        "correctGuesses": { "type": "integer", "description": "Number of flags identified correctly" }
+      },
+      "required": ["uid", "displayName", "level", "xp", "streak"]
+    },
+    "MultiplayerMatch": {
+      "title": "MultiplayerMatch",
+      "description": "Active real-time head-to-head multiplayer lobbies and gameplay rooms",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Matches unique collection identifier" },
+        "hostId": { "type": "string", "description": "UID of the match host" },
+        "hostName": { "type": "string", "description": "Display name of the host" },
+        "hostAvatar": { "type": "string", "description": "Avatar of the host" },
+        "guestId": { "type": "string", "description": "UID of the matched opponent player" },
+        "guestName": { "type": "string", "description": "Opponent display name" },
+        "guestAvatar": { "type": "string", "description": "Opponent avatar URL" },
+        "status": { "type": "string", "enum": ["waiting", "active", "completed"] },
+        "currentTurn": { "type": "string", "enum": ["host", "guest"] },
+        "currentCountryCode": { "type": "string", "description": "Correct ISO code of the flag currently being guessed" },
+        "currentOptionsList": { "type": "array", "description": "Multiple choice country options list for the active turn" },
+        "turnDeadline": { "type": "integer", "description": "Timestamp millseconds when the current turn must end" },
+        "hostLives": { "type": "integer", "description": "Active match lives for host starting at 3" },
+        "guestLives": { "type": "integer", "description": "Active match lives for guest starting at 3" },
+        "hostScore": { "type": "integer", "description": "Number of flags host correctly solved" },
+        "guestScore": { "type": "integer", "description": "Number of flags guest correctly solved" },
+        "roundNumber": { "type": "integer", "description": "Active round index" },
+        "winnerId": { "type": "string", "description": "Winning user ID at match termination" },
+        "lastActionMessage": { "type": "string", "description": "Action feedback shown to both users in the UI" }
+      },
+      "required": ["id", "hostId", "hostName", "status", "hostLives", "guestLives", "roundNumber"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual player profiles, streak details, and achievements"
+    },
+    "matches/{matchId}": {
+      "schema": "MultiplayerMatch",
+      "description": "Head-to-head live guessing sessions with turn limits"
+    }
+  }
+}

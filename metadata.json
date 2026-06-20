@@ -1,0 +1,6 @@
+{
+  "name": "Globe Guessr",
+  "description": "Globe Guessr is a gorgeous, gamified world flags and geography guessing game with custom difficulty levels, daily challenges, study lounge features, trivia quizzes, profile badges, friends list, and real-time multiplayer matchups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
